@@ -1,21 +1,180 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recreación · Inicio</title>
+  <title>Bodega Al Día — Gestión Operativa</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 
 <body>
-  <header>
-    <!-- Tu marca, no la del sitio original -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">BA</span>
+      <div>
+        <h1 class="brand-title">Bodega Al Día</h1>
+        <p class="brand-subtitle">Control de inventario, precios y fiados</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Pantallas principales">
+      <button type="button" class="tab-btn is-active" data-screen="inventario">
+        Inventario y Vencimientos
+      </button>
+      <button type="button" class="tab-btn" data-screen="precios-alertas">
+        Precios y Alertas
+      </button>
+      <button type="button" class="tab-btn" data-screen="fiados">
+        Fiados y Consignaciones
+      </button>
+    </nav>
   </header>
-  <main>
-    <!-- Pantalla 1 de 3 -->
+
+  <main class="container">
+    <!-- PANTALLA 1: INVENTARIO Y VENCIMIENTOS -->
+    <section id="screen-inventario" class="screen is-active" aria-label="Inventario y Vencimientos">
+      <div class="screen-header">
+        <h2>Inventario y Vencimientos</h2>
+        <p>Revisa existencias, registra reposiciones y controla lotes por vencer o vencidos.</p>
+      </div>
+
+      <div class="kpi-grid" id="inv-kpis"></div>
+
+      <div class="toolbar">
+        <input type="search" id="inv-search" placeholder="Buscar producto o código de lote..." />
+        <select id="inv-categoria" aria-label="Filtrar por categoría">
+          <option value="todas">Todas las categorías</option>
+          <option value="Víveres">Víveres</option>
+          <option value="Bebidas">Bebidas</option>
+          <option value="Lácteos">Lácteos</option>
+          <option value="Limpieza">Limpieza</option>
+        </select>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel">
+          <h3>Existencias y lotes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Stock</th>
+                  <th>Lote / Vence</th>
+                  <th>Estado</th>
+                  <th>Reposición</th>
+                </tr>
+              </thead>
+              <tbody id="inv-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <form class="panel card-form" id="form-lote">
+          <h3>Registrar entrada / lote</h3>
+          <label>
+            Producto
+            <select id="lote-producto" required></select>
+          </label>
+          <label>
+            Código de lote
+            <input type="text" id="lote-codigo" placeholder="Ej. L26-12B" required />
+          </label>
+          <label>
+            Cantidad ingresada
+            <input type="number" id="lote-cantidad" min="1" value="10" required />
+          </label>
+          <label>
+            Fecha de vencimiento
+            <input type="date" id="lote-vence" required />
+          </label>
+          <button type="submit" class="btn-primary">Guardar en localStorage</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: PRECIOS Y ALERTAS -->
+    <section id="screen-precios-alertas" class="screen" aria-label="Precios y Alertas">
+      <div class="screen-header">
+        <h2>Precios y Alertas</h2>
+        <p>Actualiza precios vigentes y atiende avisos de stock bajo, vencimientos o cambios.</p>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel">
+          <h3>Alertas operativas</h3>
+          <ul class="alert-list" id="alertas-list"></ul>
+        </div>
+
+        <div class="panel">
+          <h3>Precios vigentes</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Precio actual</th>
+                  <th>Actualizar</th>
+                </tr>
+              </thead>
+              <tbody id="precios-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: FIADOS Y CONSIGNACIONES -->
+    <section id="screen-fiados" class="screen" aria-label="Fiados y Consignaciones">
+      <div class="screen-header">
+        <h2>Fiados y Consignaciones</h2>
+        <p>Lleva el control de saldos pendientes, fechas límite y abonos parciales de clientes.</p>
+      </div>
+
+      <div class="kpi-grid" id="fiados-kpis"></div>
+
+      <div class="toolbar">
+        <input type="search" id="fiados-search" placeholder="Buscar cliente o detalle..." />
+        <select id="fiados-estado" aria-label="Filtrar por estado">
+          <option value="todos">Todos los estados</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="abonado_parcial">Abono parcial</option>
+          <option value="vencido">Vencido</option>
+        </select>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel">
+          <h3>Cuentas y consignaciones</h3>
+          <div id="fiados-list" class="fiados-list"></div>
+        </div>
+
+        <form class="panel card-form" id="form-fiado">
+          <h3>Nuevo fiado o consignación</h3>
+          <label>
+            Nombre del cliente
+            <input type="text" id="fiado-cliente" placeholder="Ej. María Rivas" required />
+          </label>
+          <label>
+            Productos / detalle
+            <input type="text" id="fiado-detalle" placeholder="Ej. 2 harinas, 1 queso" required />
+          </label>
+          <label>
+            Monto total
+            <input type="number" id="fiado-monto" min="0.1" step="0.01" required />
+          </label>
+          <label>
+            Fecha límite
+            <input type="date" id="fiado-fecha" required />
+          </label>
+          <button type="submit" class="btn-primary">Registrar cuenta</button>
+        </form>
+      </div>
+    </section>
   </main>
-  <footer></footer>
+
   <script src="./main.js"></script>
 </body>
 
