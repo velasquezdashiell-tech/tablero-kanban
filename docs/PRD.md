@@ -142,7 +142,7 @@ erDiagram
     boolean resuelta
     timestamp creada_en
   }
-  
+  ss
 ## Modelo de datos (Prototipo Bodegón)
 
 ### 1. Productos (`productos`)
