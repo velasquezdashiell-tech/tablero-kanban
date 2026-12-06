@@ -80,25 +80,69 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+Diagrama entidad-relación en PostgreSQL con 6 tablas y una relación muchos a muchos entre `FIADOS` y `PRODUCTOS` resuelta mediante `DETALLE_FIADO`:
 
 ```mermaid
 erDiagram
-  CLIENTE ||--o{ PEDIDO : hace
-  PEDIDO ||--|{ LINEA_PEDIDO : contiene
-  PRODUCTO ||--o{ LINEA_PEDIDO : aparece_en
-  CLIENTE {
+  PRODUCTOS ||--o{ LOTES_INVENTARIO : "registra entradas"
+  PRODUCTOS ||--o{ ALERTAS_PRECIOS : "genera alertas"
+  CLIENTES ||--o{ FIADOS : "solicita"
+  FIADOS ||--o{ DETALLE_FIADO : "incluye"
+  PRODUCTOS ||--o{ DETALLE_FIADO : "forma parte de"
+
+  PRODUCTOS {
     int id PK
-    text nombre
-    text telefono
+    string codigo UK
+    string nombre
+    string categoria
+    numeric precio_venta
+    int stock_minimo
+    boolean activo
   }
-  PEDIDO {
+
+  LOTES_INVENTARIO {
+    int id PK
+    int producto_id FK
+    int cantidad
+    date fecha_vencimiento
+    timestamp creado_en
+  }
+
+  CLIENTES {
+    int id PK
+    string nombre
+    string telefono
+    numeric limite_credito
+    timestamp creado_en
+  }
+
+  FIADOS {
     int id PK
     int cliente_id FK
-    timestamptz creado_en
+    date fecha_apertura
+    date fecha_limite
+    string estado
+    numeric monto_total
   }
-```
+
+  DETALLE_FIADO {
+    int id PK
+    int fiado_id FK
+    int producto_id FK
+    int cantidad
+    numeric precio_unitario
+  }
+
+  ALERTAS_PRECIOS {
+    int id PK
+    int producto_id FK
+    numeric precio_anterior
+    numeric precio_nuevo
+    string motivo
+    boolean resuelta
+    timestamp creada_en
+  }
+  ss
 ## Modelo de datos (Prototipo Bodegón)
 
 ### 1. Productos (`productos`)
