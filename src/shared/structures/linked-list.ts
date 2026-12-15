@@ -1,28 +1,103 @@
-// Historia H3.1 · Lista doblemente enlazada. Escríbela a mano (sin IA que la genere).
-// Cada nodo conoce a su anterior y a su siguiente. Úsala para el historial o la
-// secuencia de tu producto (ej.: cola de reproducción, historial de un paciente).
-//
-// Pista: guarda referencias a `head` (primero) y `tail` (último) y un contador.
-// Completa los métodos y activa las pruebas en tests/unit/structures.test.ts.
+class DoublyLinkedListNode<T> {
+    value: T;
+    next: DoublyLinkedListNode<T> | null = null;
+    prev: DoublyLinkedListNode<T> | null = null;
+
+    constructor(value: T) {
+        this.value = value;
+    }
+}
 
 export class DoublyLinkedList<T> {
-  append(_value: T): void {
-    throw new Error('Pendiente: H3.1');
-  }
+    private head: DoublyLinkedListNode<T> | null = null;
+    private tail: DoublyLinkedListNode<T> | null = null;
+    private length = 0;
 
-  prepend(_value: T): void {
-    throw new Error('Pendiente: H3.1');
-  }
+    get size(): number {
+        return this.length;
+    }
 
-  removeAt(_index: number): T | undefined {
-    throw new Error('Pendiente: H3.1');
-  }
+    prepend(value: T): void {
+        const node = new DoublyLinkedListNode(value);
 
-  get size(): number {
-    throw new Error('Pendiente: H3.1');
-  }
+        if (!this.head) {
+            this.head = node;
+            this.tail = node;
+        } else {
+            node.next = this.head;
+            this.head.prev = node;
+            this.head = node;
+        }
 
-  toArray(): T[] {
-    throw new Error('Pendiente: H3.1');
-  }
+        this.length += 1;
+    }
+
+    append(value: T): void {
+        const node = new DoublyLinkedListNode(value);
+
+        if (!this.tail) {
+            this.head = node;
+            this.tail = node;
+        } else {
+            node.prev = this.tail;
+            this.tail.next = node;
+            this.tail = node;
+        }
+
+        this.length += 1;
+    }
+
+    removeAt(index: number): T | undefined {
+        if (index < 0 || index >= this.length) {
+            return undefined;
+        }
+
+        let current: DoublyLinkedListNode<T> | null;
+
+        if (index < Math.floor(this.length / 2)) {
+            current = this.head;
+            for (let i = 0; i < index; i += 1) {
+                current = current?.next ?? null;
+            }
+        } else {
+            current = this.tail;
+            for (let i = this.length - 1; i > index; i -= 1) {
+                current = current?.prev ?? null;
+            }
+        }
+
+        if (!current) {
+            return undefined;
+        }
+
+        if (current.prev) {
+            current.prev.next = current.next;
+        } else {
+            this.head = current.next;
+        }
+
+        if (current.next) {
+            current.next.prev = current.prev;
+        } else {
+            this.tail = current.prev;
+        }
+
+        current.next = null;
+        current.prev = null;
+        this.length -= 1;
+
+        return current.value;
+    }
+
+    toArray(): T[] {
+        const result: T[] = [];
+        let current = this.head;
+
+        while (current) {
+            result.push(current.value);
+            current = current.next;
+        }
+
+        return result;
+    }
 }
