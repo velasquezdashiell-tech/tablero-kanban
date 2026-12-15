@@ -63,14 +63,3 @@ describe('HashTable (H3.4)', () => {
   it.todo('crece (rehash) al superar el factor de carga');
   it.todo('busca en tiempo constante promedio con 10.000 claves');
 });
-describe('Queue (H3.3)', () => {
-  it.todo('dequeue devuelve en el mismo orden en que entraron (FIFO)');
-  it.todo('dequeue es O(1) con 100.000 elementos');
-});
-
-describe('HashTable (H3.4)', () => {
-  it.todo('set y get guardan y recuperan por clave');
-  it.todo('resuelve colisiones sin perder datos');
-  it.todo('crece (rehash) al superar el factor de carga');
-  it.todo('busca en tiempo constante promedio con 10.000 claves');
-});
